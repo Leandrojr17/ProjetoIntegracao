@@ -8,7 +8,7 @@ app.use(express.json())
 
 const users = []
 
-app.post("/usuarios", async (req, res) =>{
+app.post("/usuarios", async ( req, res ) =>{
 
     await prisma.user.create({
         data: {
@@ -17,7 +17,7 @@ app.post("/usuarios", async (req, res) =>{
             age: req.body.age
         }
     })
-
+    
     res.status(201).json(req.body)
 })
 
@@ -28,8 +28,9 @@ app.get('/usuarios', async ( req , res) => {
 
 })
 
-app.listen(3000)
-
+app.listen(3000, () => {
+  console.log("Servidor rodando em http://localhost:3000");
+});
 
 
 /*
